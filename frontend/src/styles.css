@@ -208,6 +208,8 @@ section{padding:4.4rem 0;position:relative}
 .form input::placeholder,.form textarea::placeholder{color:#7a5a3a}
 .form input:focus,.form textarea:focus{background:#fff8dce6;box-shadow:0 0 0 3px #b3122b55;border-color:var(--kumkum)}
 .form textarea{min-height:150px;resize:vertical}
+/* typed phone digits use the same numeral font as the rest of the site */
+.form input[type=tel]:not(:placeholder-shown){font-family:'Cinzel',serif;font-weight:500;font-size:1.05rem;letter-spacing:.06em}
 .btn{justify-self:center;position:relative;overflow:hidden;padding:.9rem 3rem;border:1px solid var(--gold);cursor:pointer;background:linear-gradient(var(--kumkum),var(--maroon));color:var(--gold2);font:700 .92rem 'Cinzel',serif;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 0 0 3px var(--night),0 0 0 4px var(--gold3),0 10px 24px #0009;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%);transition:.35s}
 .btn:hover{filter:brightness(1.2);letter-spacing:.2em}
 
