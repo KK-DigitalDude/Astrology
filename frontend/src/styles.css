@@ -374,3 +374,29 @@ footer p{margin-bottom:1rem;color:#e8dcc6}
 }
 
 .prose .hl{color:#8e1a2b;font-weight:700;letter-spacing:.02em;border-bottom:2px solid #b3122b66;padding-bottom:1px}
+
+/* ---------- language switcher ---------- */
+.langs{display:inline-flex;flex-wrap:wrap;gap:.25rem;align-items:center}
+.langs button{display:inline-flex;align-items:center;justify-content:center;min-width:4.6rem;min-height:2.2rem;box-sizing:border-box;font:600 .95rem/1.6 'Cormorant Garamond',serif;color:var(--gold2);background:transparent;border:1px solid #e3b64f66;border-radius:999px;padding:.2rem 1rem;cursor:pointer;transition:.2s;white-space:nowrap}
+.langs button:hover{border-color:var(--gold);color:#fff}
+.langs button.on{background:linear-gradient(var(--kumkum),#7d0f23);border-color:var(--gold);color:#fff;box-shadow:0 0 12px #e3b64f55}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left;text-decoration:none}
+.linkbtn:hover{color:var(--gold2)}
+
+/* ---------- Indic scripts ----------
+   The same font families are used in every language. For Tamil / Telugu / Kannada / Devanagari
+   letters the browser falls back, glyph by glyph, to the Noto Serif face declared under the same
+   family name — so Latin text (email, numbers, brand words), sizes, spacing and alignment never change. */
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:100 900;font-display:swap;src:url(./fonts/noto-serif-tamil-tamil-wght-normal.woff2) format('woff2-variations');unicode-range:U+0B80-0BFF;size-adjust:92%;ascent-override:92%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:100 900;font-display:swap;src:url(./fonts/noto-serif-telugu-telugu-wght-normal.woff2) format('woff2-variations');unicode-range:U+0C00-0C7F;size-adjust:92%;ascent-override:92%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:100 900;font-display:swap;src:url(./fonts/noto-serif-kannada-kannada-wght-normal.woff2) format('woff2-variations');unicode-range:U+0C80-0CFF;size-adjust:92%;ascent-override:92%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:100 900;font-display:swap;src:url(./fonts/noto-serif-devanagari-devanagari-wght-normal.woff2) format('woff2-variations');unicode-range:U+0900-097F,U+A8E0-A8FF;size-adjust:92%;ascent-override:92%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:100 900;font-display:swap;src:url(./fonts/noto-serif-tamil-tamil-wght-normal.woff2) format('woff2-variations');unicode-range:U+0B80-0BFF;size-adjust:92%;ascent-override:92%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:100 900;font-display:swap;src:url(./fonts/noto-serif-telugu-telugu-wght-normal.woff2) format('woff2-variations');unicode-range:U+0C00-0C7F;size-adjust:92%;ascent-override:92%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:100 900;font-display:swap;src:url(./fonts/noto-serif-kannada-kannada-wght-normal.woff2) format('woff2-variations');unicode-range:U+0C80-0CFF;size-adjust:92%;ascent-override:92%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:100 900;font-display:swap;src:url(./fonts/noto-serif-devanagari-devanagari-wght-normal.woff2) format('woff2-variations');unicode-range:U+0900-097F,U+A8E0-A8FF;size-adjust:92%;ascent-override:92%;descent-override:29%;line-gap-override:0%}
+html{overflow-x:clip}
+.topbar{align-items:center}
+.langs button{font-family:'Cormorant Garamond',serif}
+/* letter-spacing breaks Indic conjuncts; reset it for translated text only (numbers keep theirs) */
+html:not([lang="en"]) body *:not(.num){letter-spacing:normal!important}

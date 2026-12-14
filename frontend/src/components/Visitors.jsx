@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react'
 import { visitors } from '../data.js'
+import { useLang } from '../i18n/index.jsx'
 
 const SIGNS = '♈♉♊♋♌♍♎♏♐♑♒♓'
 const SPEED = 38 // px per second of idle drift
@@ -9,6 +10,7 @@ const SPEED = 38 // px per second of idle drift
   it keeps drifting on its own and loops forever. Hover / touch pauses the drift.
 */
 export default function Visitors() {
+  const { t } = useLang()
   const view = useRef(null)
   const track = useRef(null)
   const half = useRef(null)
@@ -81,9 +83,8 @@ export default function Visitors() {
       {visitors.map((v, i) => (
         <figure key={v.img} className="vcard">
           <div className="vframe">
-            <span className="vglyph" aria-hidden="true">{SIGNS[i % 12]}&#xFE0E;</span>
-            <div className="vphoto"><img src={v.img} alt={hidden ? '' : v.name} loading="lazy" draggable={false} /></div>
-            <figcaption>{v.name}</figcaption>
+              <div className="vphoto"><img src={v.img} alt={hidden ? '' : t(v.name)} loading="lazy" draggable={false} /></div>
+            <figcaption>{t(v.name)}</figcaption>
           </div>
         </figure>
       ))}
@@ -97,7 +98,7 @@ export default function Visitors() {
         ref={view}
         tabIndex={0}
         role="region"
-        aria-label="Our visitors — drag to move"
+        aria-label={t('Our Visitors')}
         onPointerDown={down}
         onPointerMove={move}
         onPointerUp={up}

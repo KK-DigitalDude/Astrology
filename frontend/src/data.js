@@ -58,8 +58,7 @@ export const testimonials = [
 
 export const quickLinks = [
   ['Home', ''], ['About Nadi', 'about-nadi'], ['Online Prediction', 'online-prediction'], ['Gallery', 'gallery'],
-  ['Videos', 'videos'], ['Contact', 'contact'], ['Tamil Version', 'tamil-version'], ['Telugu Version', 'telugu-version'],
-  ['kannada Version', 'kannada-version'], ['Hindi Version', 'hindi-version'],
+  ['Videos', 'videos'], ['Contact', 'contact'],
 ].map(([label, p]) => ({ label, href: '/' + p }))
 
 export const countries = ['Canada', 'Russia', 'UK', 'USA', 'UAE', 'Malaysia', 'China', 'Hong Kong', 'Australia', 'Singapore', 'Italy', 'Brazil', 'Germany', 'France', 'Japan', 'New Zealand']

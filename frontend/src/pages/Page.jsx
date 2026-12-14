@@ -5,6 +5,7 @@ import pages from '../content/pages.json'
 import { Wheel, Reveal } from '../components/Cosmos.jsx'
 import MessageForm from '../components/MessageForm.jsx'
 import Gallery from './Gallery.jsx'
+import { useLang } from '../i18n/index.jsx'
 
 const SLOT = '<!--SLOT:contact-form-->'
 
@@ -22,13 +23,14 @@ export function PageHero({ title }) {
 
 export default function Page({ slug }) {
   const page = pages[slug]
+  const { t, th, lang } = useLang()
   const navigate = useNavigate()
   const [slot, setSlot] = useState(null)
 
   useEffect(() => {
-    document.title = `${page.title} | Sri Agathiya Siva Nadi`
+    document.title = `${t(page.title)} | ${t('Sri Agathiya Siva Nadi')}`
     setSlot(document.getElementById('slot-contact-form'))
-  }, [page, slug])
+  }, [page, slug, lang])
 
   // Links that pointed at the old site now stay inside this one.
   const onClick = (e) => {
@@ -38,10 +40,10 @@ export default function Page({ slug }) {
     navigate(a.getAttribute('href'))
   }
 
-  const html = page.html.replace(SLOT, '<div id="slot-contact-form"></div>')
+  const html = th(page.html.replace(SLOT, '<div id="slot-contact-form"></div>'))
   return (
     <>
-      <PageHero title={page.title} />
+      <PageHero title={t(page.title)} />
       <section className="inner">
         {slug === 'gallery' ? (
           <Gallery />

@@ -163,7 +163,6 @@ export function HexPortrait({ src, alt, glyph }) {
       {[[50, 0], [150, 0], [200, 86.6], [150, 173.2], [50, 173.2], [0, 86.6]].map(([x, y], i) => (
         <rect key={i} x={x - 4} y={y - 4} width="8" height="8" transform={`rotate(45 ${x} ${y})`} fill="#b3122b" stroke="#f6dc8d" strokeWidth="1" />
       ))}
-      <g transform="translate(100 190)"><circle r="12" fill="#5a1224" stroke="#e3b64f" /><text textAnchor="middle" dominantBaseline="central" fill="#f6dc8d" fontSize="14" fontFamily="'Segoe UI Symbol','Noto Sans Symbols 2',serif">{glyph}&#xFE0E;</text></g>
     </svg>
   )
 }
